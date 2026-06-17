@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guide étudiant pour travailler efficacement avec Claude — Université Sultan Moulay Slimane, FPK Khouribga." />
+  <title>Travailler efficacement avec Claude — Guide Étudiant</title>
+
+  <!-- Google Fonts : Inter (corps) + Fira Code (code/prompts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Barre de progression (scroll %) ===== -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ===== Bouton hamburger (mobile) ===== -->
+  <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ===== Overlay (mobile) ===== -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">✶</div>
+      <div>
+        <div class="brand-title">Guide Claude</div>
+        <div class="brand-sub">USMS · FPK Khouribga</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+      <a href="#intro" class="nav-link"><span class="nav-num">1</span> Introduction</a>
+      <a href="#chat" class="nav-link"><span class="nav-num">2</span> Claude.ai — Le chat</a>
+      <a href="#prompt" class="nav-link"><span class="nav-num">3</span> L'Art du Prompt</a>
+      <a href="#code" class="nav-link"><span class="nav-num">4</span> Claude Code</a>
+      <a href="#agents" class="nav-link"><span class="nav-num">5</span> Agents &amp; Cowork</a>
+      <a href="#workflows" class="nav-link"><span class="nav-num">6</span> Workflows Étudiants</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="legend-title">Niveaux</div>
+      <div class="legend"><span class="dot dot-debutant"></span> Débutant</div>
+      <div class="legend"><span class="dot dot-intermediaire"></span> Intermédiaire</div>
+      <div class="legend"><span class="dot dot-avance"></span> Avancé</div>
+    </div>
+  </aside>
+
+  <!-- ===== CONTENU ===== -->
+  <main class="content" id="content">
+
+    <!-- En-tête -->
+    <header class="hero fade-in">
+      <span class="hero-eyebrow">Université Sultan Moulay Slimane · Niveaux LP / Licence / Master</span>
+      <h1>Travailler efficacement avec <span class="grad">Claude</span></h1>
+      <p class="hero-lead">
+        Un guide pratique pour les étudiants : du simple chat jusqu'aux agents autonomes,
+        en passant par l'art du prompt et la programmation assistée par IA.
+      </p>
+
+      <!-- Filtre de niveau -->
+      <div class="level-filter" role="group" aria-label="Filtrer par niveau">
+        <span class="filter-label">Filtrer&nbsp;:</span>
+        <button class="filter-btn is-active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="debutant">Débutant</button>
+        <button class="filter-btn" data-filter="intermediaire">Intermédiaire</button>
+        <button class="filter-btn" data-filter="avance">Avancé</button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         SECTION 1 — INTRODUCTION
+    ========================================================== -->
+    <section id="intro" class="section" data-level="debutant">
+      <div class="section-head">
+        <h2><span class="sec-index">01</span> Introduction — Qu'est-ce que Claude ?</h2>
+        <span class="badge badge-debutant">Débutant</span>
+      </div>
+
+      <div class="card fade-in" data-level="debutant">
+        <h3>Claude n'est pas un moteur de recherche</h3>
+        <p>
+          Claude est un <strong>assistant conversationnel</strong> (un grand modèle de langage)
+          développé par Anthropic. Contrairement à Google, il ne « cherche » pas des pages web :
+          il <strong>raisonne</strong>, <strong>rédige</strong>, <strong>explique</strong> et
+          <strong>programme</strong> à partir de ce que vous lui demandez.
+        </p>
+        <ul class="check-list">
+          <li><span class="x">✗</span> Ce n'est <strong>pas</strong> une source de vérité : il peut se tromper (« hallucinations »).</li>
+          <li><span class="ok">✓</span> C'est un <strong>partenaire de réflexion</strong> : il vous aide à comprendre, structurer, et produire.</li>
+          <li><span class="ok">✓</span> La qualité de la réponse dépend de la <strong>qualité de votre question</strong> (le prompt).</li>
+        </ul>
+      </div>
+
+      <div class="card fade-in" data-level="debutant">
+        <h3>Les 3 niveaux d'utilisation</h3>
+        <div class="levels-flow">
+          <div class="flow-step">
+            <div class="flow-icon">💬</div>
+            <div class="flow-name">1. Chat</div>
+            <p>Discuter, apprendre, rédiger sur <strong>Claude.ai</strong>.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-icon">⌨️</div>
+            <div class="flow-name">2. Code</div>
+            <p>Programmer dans le terminal avec <strong>Claude Code</strong>.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-icon">🤖</div>
+            <div class="flow-name">3. Agents</div>
+            <p>Automatiser des tâches complètes avec des <strong>agents</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-in" data-level="debutant">
+        <h3>Quel outil choisir ?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Outil</th>
+                <th>À quoi ça sert</th>
+                <th>Pour qui</th>
+                <th>Exemple d'usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude.ai</strong></td>
+                <td>Chat, rédaction, apprentissage, analyse de documents</td>
+                <td><span class="badge badge-debutant sm">Débutant</span></td>
+                <td>Résumer un cours, réviser, poser des questions</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code</strong></td>
+                <td>Écrire / déboguer / refactorer du code dans un projet</td>
+                <td><span class="badge badge-intermediaire sm">Intermédiaire</span></td>
+                <td>Réaliser un projet C / Python / JS</td>
+              </tr>
+              <tr>
+                <td><strong>Agents</strong></td>
+                <td>Exécuter une suite de tâches en autonomie</td>
+                <td><span class="badge badge-avance sm">Avancé</span></td>
+                <td>Tester, corriger et documenter un TP</td>
+              </tr>
+              <tr>
+                <td><strong>Cowork</strong></td>
+                <td>Automatiser fichiers &amp; tâches bureautiques</td>
+                <td><span class="badge badge-avance sm">Avancé</span></td>
+                <td>Organiser/renommer un dossier de TP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 — CLAUDE.AI
+    ========================================================== -->
+    <section id="chat" class="section" data-level="debutant intermediaire">
+      <div class="section-head">
+        <h2><span class="sec-index">02</span> Claude.ai — Le chat intelligent</h2>
+        <span class="badge badge-debutant">Débutant</span>
+        <span class="badge badge-intermediaire">Intermédiaire</span>
+      </div>
+
+      <div class="card fade-in" data-level="debutant">
+        <h3>Interface &amp; Projects</h3>
+        <p>
+          Un <strong>Project</strong> est un espace de travail thématique : il regroupe vos
+          conversations, vos documents et des instructions permanentes (« custom instructions »).
+          Idéal pour un module : <em>« Bases de données »</em>, <em>« Algorithmique »</em>, <em>« PFE »</em>.
+        </p>
+        <ol class="steps">
+          <li>Cliquez sur <strong>Projects → New Project</strong>.</li>
+          <li>Donnez-lui le nom de votre module.</li>
+          <li>Ajoutez des instructions : <em>« Tu es mon tuteur en SQL, réponds en français, niveau Licence. »</em></li>
+        </ol>
+      </div>
+
+      <div class="card fade-in" data-level="intermediaire">
+        <h3>Uploader des PDFs de cours</h3>
+        <p>
+          Glissez vos polycopiés, TD et énoncés dans le Project. Claude peut alors
+          <strong>répondre en se basant sur vos documents</strong> : résumer un chapitre,
+          générer des questions de révision, ou expliquer un passage difficile.
+        </p>
+        <div class="callout callout-info">
+          💡 <strong>Astuce :</strong> nommez clairement vos fichiers
+          (<code>cours_SQL_chap3_jointures.pdf</code>) pour que Claude s'y retrouve.
+        </div>
+      </div>
+
+      <div class="card fade-in" data-level="intermediaire">
+        <h3>Mémoire contextuelle dans un Project</h3>
+        <p>
+          Dans un même Project, Claude garde le <strong>contexte</strong> : vos documents et vos
+          instructions restent disponibles d'une conversation à l'autre. Vous n'avez pas à
+          tout réexpliquer à chaque fois.
+        </p>
+      </div>
+
+      <div class="card fade-in" data-level="debutant">
+        <h3>5 astuces pratiques</h3>
+        <div class="tips-grid">
+          <div class="tip"><span class="tip-num">1</span><div><strong>Tonalité</strong><p>« Explique comme à un débutant », « sois concis ».</p></div></div>
+          <div class="tip"><span class="tip-num">2</span><div><strong>Langue</strong><p>« Réponds en français » ou « termes techniques en anglais ».</p></div></div>
+          <div class="tip"><span class="tip-num">3</span><div><strong>Format</strong><p>« Sous forme de tableau », « en liste à puces », « max 5 lignes ».</p></div></div>
+          <div class="tip"><span class="tip-num">4</span><div><strong>Itération</strong><p>« Reformule plus simplement », « ajoute un exemple ».</p></div></div>
+          <div class="tip"><span class="tip-num">5</span><div><strong>Vérification</strong><p>« Donne tes sources / hypothèses » et recoupez toujours.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 — L'ART DU PROMPT (centrale)
+    ========================================================== -->
+    <section id="prompt" class="section section-feature" data-level="debutant intermediaire avance">
+      <div class="section-head">
+        <h2><span class="sec-index">03</span> L'Art du Prompt</h2>
+        <span class="badge badge-debutant">Débutant</span>
+        <span class="badge badge-intermediaire">Intermédiaire</span>
+        <span class="badge badge-avance">Avancé</span>
+      </div>
+
+      <p class="section-intro">
+        Le prompt est la <strong>compétence n°1</strong> pour travailler avec une IA.
+        Un bon prompt transforme une réponse vague en un résultat directement utilisable.
+      </p>
+
+      <!-- Anatomie -->
+      <div class="card fade-in" data-level="debutant">
+        <h3>Anatomie d'un bon prompt</h3>
+        <div class="anatomy">
+          <div class="anat-block"><span class="anat-tag">Rôle</span><p>Qui doit être Claude ? <em>« Tu es un prof de bases de données. »</em></p></div>
+          <div class="anat-block"><span class="anat-tag">Contexte</span><p>La situation. <em>« Je suis étudiant en L2, module SGBD. »</em></p></div>
+          <div class="anat-block"><span class="anat-tag">Tâche</span><p>L'action précise. <em>« Explique les jointures SQL. »</em></p></div>
+          <div class="anat-block"><span class="anat-tag">Format</span><p>La forme. <em>« Avec un tableau et 2 exemples. »</em></p></div>
+          <div class="anat-block"><span class="anat-tag">Contraintes</span><p>Les limites. <em>« En français, max 200 mots. »</em></p></div>
+        </div>
+      </div>
+
+      <!-- PROMPT LAB -->
+      <div class="card fade-in lab" data-level="intermediaire">
+        <h3>🧪 Prompt Lab — Avant / Après</h3>
+        <p class="muted">Cliquez sur un prompt <strong>faible</strong> pour révéler la version <strong>forte</strong>.</p>
+
+        <!-- Paire 1 -->
+        <div class="lab-pair">
+          <button class="lab-weak" aria-expanded="false">
+            <span class="lab-label">Résumer un cours</span>
+            <code>« Résume ce cours. »</code>
+            <span class="lab-toggle">Voir la version forte ▾</span>
+          </button>
+          <div class="lab-strong">
+            <div class="prompt-block">
+              <pre><code>Tu es un assistant pédagogique. Je suis étudiant en Licence.
+Résume le chapitre ci-joint en 10 points clés, classés par
+ordre d'importance. Pour chaque point : 1 phrase d'explication
++ 1 mot-clé à retenir. Format : liste numérotée, en français.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paire 2 -->
+        <div class="lab-pair">
+          <button class="lab-weak" aria-expanded="false">
+            <span class="lab-label">Générer un QCM</span>
+            <code>« Fais-moi un QCM. »</code>
+            <span class="lab-toggle">Voir la version forte ▾</span>
+          </button>
+          <div class="lab-strong">
+            <div class="prompt-block">
+              <pre><code>Génère un QCM de 8 questions sur le chapitre joint (jointures SQL),
+niveau L2. 4 propositions par question, 1 seule correcte.
+Mélange les niveaux de difficulté. Donne le corrigé séparément
+à la fin, avec une justification d'1 ligne par réponse.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paire 3 -->
+        <div class="lab-pair">
+          <button class="lab-weak" aria-expanded="false">
+            <span class="lab-label">Déboguer du code C</span>
+            <code>« Mon code C marche pas. »</code>
+            <span class="lab-toggle">Voir la version forte ▾</span>
+          </button>
+          <div class="lab-strong">
+            <div class="prompt-block">
+              <pre><code>Tu es un expert en C. Voici mon code [coller le code] et l'erreur
+à la compilation [coller l'erreur]. Comportement attendu : [...].
+1) Explique la cause de l'erreur. 2) Donne le code corrigé.
+3) Indique comment éviter ce bug à l'avenir. Ne réécris pas
+tout : montre uniquement les lignes modifiées.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paire 4 -->
+        <div class="lab-pair">
+          <button class="lab-weak" aria-expanded="false">
+            <span class="lab-label">Expliquer une erreur SQL</span>
+            <code>« C'est quoi cette erreur SQL ? »</code>
+            <span class="lab-toggle">Voir la version forte ▾</span>
+          </button>
+          <div class="lab-strong">
+            <div class="prompt-block">
+              <pre><code>Voici ma requête SQL [coller] et le message d'erreur exact
+[coller]. SGBD utilisé : MySQL. Explique en français :
+1) ce que signifie l'erreur, 2) la ligne fautive,
+3) la requête corrigée, 4) la règle SQL sous-jacente
+pour ne plus la refaire.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paire 5 -->
+        <div class="lab-pair">
+          <button class="lab-weak" aria-expanded="false">
+            <span class="lab-label">Préparer un exposé</span>
+            <code>« Aide-moi pour mon exposé. »</code>
+            <span class="lab-toggle">Voir la version forte ▾</span>
+          </button>
+          <div class="lab-strong">
+            <div class="prompt-block">
+              <pre><code>Je dois présenter un exposé de 10 min sur [sujet] devant ma
+classe de Master. Propose : 1) un plan en 4 parties,
+2) 3 idées fortes par partie, 3) une accroche d'introduction,
+4) 3 questions probables du jury + réponses. Ton : académique
+mais accessible. En français.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paire 6 -->
+        <div class="lab-pair">
+          <button class="lab-weak" aria-expanded="false">
+            <span class="lab-label">Rédiger un rapport</span>
+            <code>« Écris mon rapport. »</code>
+            <span class="lab-toggle">Voir la version forte ▾</span>
+          </button>
+          <div class="lab-strong">
+            <div class="prompt-block">
+              <pre><code>Aide-moi à STRUCTURER (pas à inventer) le rapport de mon projet
+[titre]. Voici mes résultats et données [coller]. Propose un plan
+IMRAD, puis rédige l'introduction et la conclusion à partir de
+MES éléments uniquement. Signale les parties où il me manque des
+infos. Style technique, en français, sans plagiat.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patterns avancés -->
+      <div class="card fade-in" data-level="avance">
+        <h3>5 patterns avancés</h3>
+        <div class="accordion">
+          <details class="acc-item">
+            <summary>① Chain of Thought (raisonnement étape par étape)</summary>
+            <div class="acc-body">
+              <p>Demandez à Claude de <strong>raisonner avant de conclure</strong>. Idéal pour les maths, l'algo, la logique.</p>
+              <div class="prompt-block">
+                <pre><code>Résous ce problème étape par étape. Montre ton raisonnement
+détaillé avant de donner la réponse finale.</code></pre>
+                <button class="copy-btn">Copier</button>
+              </div>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>② Few-Shot (apprendre par l'exemple)</summary>
+            <div class="acc-body">
+              <p>Fournissez 2–3 exemples du résultat attendu pour guider le format.</p>
+              <div class="prompt-block">
+                <pre><code>Voici 2 exemples de fiches de révision bien faites : [ex1][ex2].
+Crée la même chose pour le chapitre « Récursivité », même style.</code></pre>
+                <button class="copy-btn">Copier</button>
+              </div>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>③ Role Prompting (donner un rôle expert)</summary>
+            <div class="acc-body">
+              <p>Attribuez une expertise précise pour relever le niveau des réponses.</p>
+              <div class="prompt-block">
+                <pre><code>Tu es un correcteur d'examen exigeant en algorithmique.
+Évalue ma solution et note-la sur 20 avec un barème détaillé.</code></pre>
+                <button class="copy-btn">Copier</button>
+              </div>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>④ Itératif (raffiner par étapes)</summary>
+            <div class="acc-body">
+              <p>Ne cherchez pas la réponse parfaite du premier coup. Affinez.</p>
+              <div class="prompt-block">
+                <pre><code>C'est un bon début. Maintenant : rends-le plus concis,
+ajoute un exemple concret, et adapte au niveau L1.</code></pre>
+                <button class="copy-btn">Copier</button>
+              </div>
+            </div>
+          </details>
+          <details class="acc-item">
+            <summary>⑤ Contraintes négatives (dire ce qu'il NE faut PAS faire)</summary>
+            <div class="acc-body">
+              <p>Cadrez la réponse en interdisant explicitement certains comportements.</p>
+              <div class="prompt-block">
+                <pre><code>Explique les pointeurs en C. N'utilise PAS de jargon non défini,
+ne dépasse PAS 150 mots, et ne donne PAS la réponse en anglais.</code></pre>
+                <button class="copy-btn">Copier</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 — CLAUDE CODE
+    ========================================================== -->
+    <section id="code" class="section" data-level="intermediaire avance">
+      <div class="section-head">
+        <h2><span class="sec-index">04</span> Claude Code — Programmer avec l'IA</h2>
+        <span class="badge badge-intermediaire">Intermédiaire</span>
+        <span class="badge badge-avance">Avancé</span>
+      </div>
+
+      <div class="card fade-in" data-level="intermediaire">
+        <h3>Installation</h3>
+        <p>Claude Code est un outil en ligne de commande (CLI). Installation via npm :</p>
+        <div class="prompt-block">
+          <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+          <button class="copy-btn">Copier</button>
+        </div>
+        <p class="muted">Puis lancez <code>claude</code> dans le dossier de votre projet.</p>
+      </div>
+
+      <div class="card fade-in" data-level="intermediaire">
+        <h3>8 commandes essentielles</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+            <tbody>
+              <tr><td><code>claude</code></td><td>Démarrer une session dans le projet courant</td></tr>
+              <tr><td><code>/help</code></td><td>Afficher l'aide et les commandes disponibles</td></tr>
+              <tr><td><code>/clear</code></td><td>Effacer le contexte de la conversation</td></tr>
+              <tr><td><code>/init</code></td><td>Générer un fichier CLAUDE.md décrivant le projet</td></tr>
+              <tr><td><code>/review</code></td><td>Relire / réviser le code modifié</td></tr>
+              <tr><td><code>/model</code></td><td>Changer de modèle Claude</td></tr>
+              <tr><td><code>/cost</code></td><td>Voir l'utilisation de la session</td></tr>
+              <tr><td><code>/undo</code></td><td>Annuler la dernière modification de fichier</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card fade-in" data-level="intermediaire">
+        <h3>Workflow en 4 étapes</h3>
+        <div class="levels-flow">
+          <div class="flow-step"><div class="flow-icon">✍️</div><div class="flow-name">1. Écrire</div><p>Décrire la fonctionnalité voulue.</p></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><div class="flow-icon">🧪</div><div class="flow-name">2. Tester</div><p>Lancer les tests, vérifier le résultat.</p></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><div class="flow-icon">🐞</div><div class="flow-name">3. Déboguer</div><p>Coller l'erreur, corriger ensemble.</p></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><div class="flow-icon">♻️</div><div class="flow-name">4. Refactorer</div><p>Nettoyer, documenter, optimiser.</p></div>
+        </div>
+      </div>
+
+      <div class="card fade-in" data-level="avance">
+        <h3>Cas d'usage par langage</h3>
+        <div class="tips-grid">
+          <div class="tip"><span class="tip-num">C</span><div><strong>Langage C</strong><p>Pointeurs, segfaults, gestion mémoire, Makefile.</p></div></div>
+          <div class="tip"><span class="tip-num">SQL</span><div><strong>SQL</strong><p>Requêtes, jointures, optimisation, schémas de BD.</p></div></div>
+          <div class="tip"><span class="tip-num">JS</span><div><strong>JavaScript</strong><p>DOM, projets web, debug, fetch/API.</p></div></div>
+          <div class="tip"><span class="tip-num">PY</span><div><strong>Python</strong><p>Scripts, data, pandas, machine learning.</p></div></div>
+        </div>
+      </div>
+
+      <div class="card fade-in card-warning" data-level="intermediaire">
+        <h3>⚠️ Le piège : copier sans comprendre</h3>
+        <p>
+          Le plus grand danger pour un étudiant est de <strong>copier-coller le code de Claude
+          sans le comprendre</strong>. À l'examen, vous serez seul. Utilisez Claude pour
+          <strong>apprendre</strong>, pas pour remplacer votre compréhension.
+        </p>
+        <ul class="check-list">
+          <li><span class="ok">✓</span> Demandez toujours : « explique-moi pourquoi cette solution fonctionne ».</li>
+          <li><span class="ok">✓</span> Réécrivez le code vous-même après l'avoir compris.</li>
+          <li><span class="x">✗</span> Ne rendez jamais un travail que vous ne sauriez pas expliquer.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 — AGENTS & COWORK
+    ========================================================== -->
+    <section id="agents" class="section" data-level="avance">
+      <div class="section-head">
+        <h2><span class="sec-index">05</span> Agents &amp; Cowork</h2>
+        <span class="badge badge-avance">Avancé</span>
+      </div>
+
+      <div class="card fade-in" data-level="avance">
+        <h3>Agent vs Chat</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Critère</th><th>Chat</th><th>Agent</th></tr></thead>
+            <tbody>
+              <tr><td>Mode</td><td>Question → réponse</td><td>Objectif → suite d'actions</td></tr>
+              <tr><td>Autonomie</td><td>Faible (vous pilotez)</td><td>Élevée (il enchaîne seul)</td></tr>
+              <tr><td>Outils</td><td>Texte uniquement</td><td>Fichiers, terminal, web…</td></tr>
+              <tr><td>Exemple</td><td>« Explique ce bug »</td><td>« Corrige le bug, teste, commit »</td></tr>
+              <tr><td>Surveillance</td><td>Peu nécessaire</td><td>À surveiller de près</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card fade-in" data-level="avance">
+        <h3>Ce que fait Cowork</h3>
+        <p>
+          Cowork permet à Claude d'agir sur votre <strong>environnement de travail</strong> :
+          manipuler des fichiers, organiser des dossiers, automatiser des tâches répétitives
+          de bureau — au-delà de la simple conversation.
+        </p>
+      </div>
+
+      <div class="card fade-in" data-level="avance">
+        <h3>Cas concret : pipeline de révision de TP</h3>
+        <ol class="steps">
+          <li>L'agent <strong>lit</strong> tous les fichiers <code>.c</code> d'un dossier de TP.</li>
+          <li>Il <strong>compile</strong> chacun et collecte les erreurs.</li>
+          <li>Il <strong>propose</strong> des corrections et les applique.</li>
+          <li>Il <strong>génère</strong> un rapport <code>resume_corrections.md</code>.</li>
+        </ol>
+        <div class="callout callout-info">
+          💡 Vous gardez le contrôle : relisez toujours ce que l'agent a modifié avant de valider.
+        </div>
+      </div>
+
+      <div class="card fade-in card-warning" data-level="avance">
+        <h3>Limites à connaître</h3>
+        <ul class="check-list">
+          <li><span class="x">✗</span> Un agent peut <strong>se tromper</strong> et propager une erreur sur plusieurs fichiers.</li>
+          <li><span class="x">✗</span> Il peut exécuter des actions <strong>irréversibles</strong> (supprimer, écraser).</li>
+          <li><span class="ok">✓</span> Travaillez toujours avec <strong>Git</strong> (commits fréquents = filet de sécurité).</li>
+          <li><span class="ok">✓</span> Donnez des <strong>objectifs clairs et limités</strong> ; vérifiez chaque étape.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6 — WORKFLOWS ÉTUDIANTS
+    ========================================================== -->
+    <section id="workflows" class="section" data-level="debutant intermediaire avance">
+      <div class="section-head">
+        <h2><span class="sec-index">06</span> Workflows Étudiants</h2>
+        <span class="badge badge-debutant">Débutant</span>
+        <span class="badge badge-intermediaire">Intermédiaire</span>
+        <span class="badge badge-avance">Avancé</span>
+      </div>
+
+      <p class="section-intro">5 recettes prêtes à l'emploi, avec étapes numérotées et prompts inclus.</p>
+
+      <div class="accordion">
+
+        <!-- W1 -->
+        <details class="acc-item wf" data-level="debutant" open>
+          <summary><span class="wf-tag">W1</span> Préparer un examen <span class="badge badge-debutant sm">Débutant</span></summary>
+          <div class="acc-body">
+            <ol class="steps">
+              <li>Créez un Project « Examen [module] » et uploadez tous vos cours.</li>
+              <li>Demandez une <strong>fiche de synthèse</strong> par chapitre.</li>
+              <li>Générez un <strong>QCM</strong> et corrigez-vous.</li>
+              <li>Faites expliquer vos <strong>erreurs</strong>.</li>
+            </ol>
+            <div class="prompt-block">
+              <pre><code>À partir de mes cours joints, crée un planning de révision sur
+5 jours pour l'examen de [module]. Pour chaque jour : chapitres
+à revoir + 1 fiche synthèse + 5 questions d'auto-évaluation.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- W2 -->
+        <details class="acc-item wf" data-level="intermediaire">
+          <summary><span class="wf-tag">W2</span> Réaliser un projet GitHub en 1 semaine <span class="badge badge-intermediaire sm">Intermédiaire</span></summary>
+          <div class="acc-body">
+            <ol class="steps">
+              <li>Définissez le périmètre avec Claude (fonctionnalités, techno).</li>
+              <li>Initialisez le dépôt et la structure avec Claude Code.</li>
+              <li>Codez fonctionnalité par fonctionnalité, en testant.</li>
+              <li>Rédigez le <code>README.md</code> et commitez régulièrement.</li>
+            </ol>
+            <div class="prompt-block">
+              <pre><code>Je dois livrer en 7 jours un projet [sujet] en [langage].
+Propose un découpage jour par jour, l'arborescence du dépôt
+Git, et la liste des fichiers à créer en priorité.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- W3 -->
+        <details class="acc-item wf" data-level="intermediaire">
+          <summary><span class="wf-tag">W3</span> Comprendre un code C incompréhensible <span class="badge badge-intermediaire sm">Intermédiaire</span></summary>
+          <div class="acc-body">
+            <ol class="steps">
+              <li>Collez le code et demandez un résumé ligne par ligne.</li>
+              <li>Demandez un schéma du flux d'exécution.</li>
+              <li>Faites ajouter des commentaires pédagogiques.</li>
+              <li>Testez votre compréhension en posant des questions.</li>
+            </ol>
+            <div class="prompt-block">
+              <pre><code>Voici un code C [coller]. Explique-le bloc par bloc, en français,
+comme à un L1. Précise le rôle de chaque pointeur et boucle.
+Ajoute des commentaires dans le code. Ne le réécris pas.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- W4 -->
+        <details class="acc-item wf" data-level="avance">
+          <summary><span class="wf-tag">W4</span> Générer + corriger un TD de Machine Learning <span class="badge badge-avance sm">Avancé</span></summary>
+          <div class="acc-body">
+            <ol class="steps">
+              <li>Demandez un énoncé de TD sur un thème (régression, classification…).</li>
+              <li>Tentez la résolution vous-même.</li>
+              <li>Faites corriger et expliquer les écarts.</li>
+              <li>Demandez une variante plus difficile pour vous entraîner.</li>
+            </ol>
+            <div class="prompt-block">
+              <pre><code>Crée un TD de ML (niveau Master) sur la régression linéaire :
+3 exercices progressifs avec dataset d'exemple en Python.
+Donne l'énoncé d'abord. Je résoudrai, puis tu corrigeras.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- W5 -->
+        <details class="acc-item wf" data-level="debutant">
+          <summary><span class="wf-tag">W5</span> Rédiger un rapport technique <span class="badge badge-debutant sm">Débutant</span></summary>
+          <div class="acc-body">
+            <ol class="steps">
+              <li>Rassemblez vos résultats et données brutes.</li>
+              <li>Demandez un plan (IMRAD) adapté à votre sujet.</li>
+              <li>Faites rédiger à partir de VOS éléments uniquement.</li>
+              <li>Relisez, corrigez le style, vérifiez l'absence de plagiat.</li>
+            </ol>
+            <div class="prompt-block">
+              <pre><code>Aide-moi à rédiger le rapport de mon projet [titre] à partir de
+mes résultats [coller]. Plan IMRAD, style technique, en français.
+N'invente aucune donnée ; signale ce qui me manque.</code></pre>
+              <button class="copy-btn">Copier</button>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <p>Guide créé par <strong>Pr. Youssouf EL ALLIOUI</strong> — FPK, USMS 2025</p>
+      <p class="muted">Université Sultan Moulay Slimane · Faculté Polydisciplinaire de Khouribga</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
